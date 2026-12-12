@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<h1 class="h3 mb-3"><i class="bi bi-cart3"></i> Your cart</h1>
+<% if (!items.length) { %>
+  <div class="alert alert-info">Your cart is empty. <a href="/">Continue shopping</a></div>
+<% } else { %>
+  <div class="row g-4">
+    <div class="col-lg-8"><%- include('partials/cart-items', { items: items, back: 'cart' }) %></div>
+    <div class="col-lg-4">
+      <div class="card shadow-sm"><div class="card-body">
+        <h2 class="h5">Summary</h2>
+        <div class="d-flex justify-content-between"><span>Subtotal</span><strong>SAR <%= totals.subtotal.toFixed(2) %></strong></div>
+        <div class="small text-muted my-2">Shipping and coupons are calculated at checkout.</div>
+        <a href="/checkout" class="btn btn-primary w-100">Proceed to checkout</a>
+        <a href="/" class="btn btn-link w-100">Continue shopping</a>
+      </div></div>
+    </div>
+  </div>
+<% } %>
+<%- include('partials/footer') %>

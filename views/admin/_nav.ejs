@@ -1,0 +1,6 @@
+<% var here = (locals.adminPath || '').split('?')[0]; %>
+<ul class="nav nav-pills mb-4 flex-wrap">
+  <% [['/admin','Dashboard'],['/admin/products','Products'],['/admin/categories','Categories'],['/admin/orders','Orders'],['/admin/users','Users'],['/admin/coupons','Coupons']].forEach(function (l) { %>
+    <li class="nav-item"><a class="nav-link <%= (l[0] === '/admin' ? here === '/admin' : here.indexOf(l[0]) === 0) ? 'active' : '' %>" href="<%= l[0] %>"><%= l[1] %></a></li>
+  <% }) %>
+</ul>

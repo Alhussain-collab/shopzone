@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Admin panel</h1>
+<%- include('_nav') %>
+<form action="/admin/categories" method="post" class="d-flex gap-2 mb-3" style="max-width:420px">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input name="name" class="form-control" placeholder="New category name" required minlength="2" maxlength="60"><button class="btn btn-primary">Add</button>
+</form>
+<table class="table align-middle"><thead><tr><th>Name</th><th>Products</th><th></th></tr></thead><tbody>
+<% cats.forEach(function (c) { %>
+  <tr><td><%= c.name %></td><td><%= c.product_count %></td><td>
+    <form action="/admin/categories/<%= c.id %>/delete" method="post" data-confirm="Delete this category? Its products will become uncategorised.">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
+<% }) %>
+</tbody></table>
+<%- include('../partials/footer') %>

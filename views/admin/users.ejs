@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Admin panel</h1>
+<%- include('_nav') %>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Role</th></tr></thead>
+  <tbody>
+  <% users.forEach(function (u) { %>
+    <tr><td><%= u.id %></td><td><%= u.name %></td><td><%= u.email %></td><td><%= u.phone %></td><td><%= new Date(u.created_at).toLocaleDateString('en-GB') %></td>
+    <td>
+      <form action="/admin/users/<%= u.id %>/role" method="post" class="d-flex gap-1">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <select name="role" class="form-select form-select-sm" <%= u.id === user.id ? 'disabled' : '' %>>
+          <option value="user" <%= u.role === 'user' ? 'selected' : '' %>>user</option><option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>admin</option>
+        </select>
+        <% if (u.id !== user.id) { %><button class="btn btn-sm btn-outline-primary">Save</button><% } %>
+      </form></td></tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<%- include('../partials/footer') %>

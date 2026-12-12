@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Admin panel</h1>
+<%- include('_nav') %>
+<div class="d-flex justify-content-between mb-3"><h2 class="h5">Products (<%= products.length %>)</h2><a href="/admin/products/new" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Add product</a></div>
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+  <tbody>
+  <% products.forEach(function (p) { %>
+    <tr>
+      <td><img src="<%= p.image %>" width="48" height="48" class="rounded object-fit-cover" alt="" onerror="this.onerror=null;this.src='/images/placeholder.svg'"></td>
+      <td><%= p.name %></td><td><%= p.category || '-' %></td><td>SAR <%= Number(p.price).toFixed(2) %></td><td><%= p.stock %></td>
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-outline-primary" href="/admin/products/<%= p.id %>/edit"><i class="bi bi-pencil"></i></a>
+        <form action="/admin/products/<%= p.id %>/delete" method="post" class="d-inline" data-confirm="Delete this product?">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<%- include('../partials/footer') %>

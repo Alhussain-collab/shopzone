@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<div class="text-center py-5">
+  <i class="bi bi-check-circle-fill text-success" style="font-size:4rem"></i>
+  <h1 class="h2 mt-3">Thank you! Your order has been placed.</h1>
+  <p class="lead mb-1">Order number: <strong>#<%= order.id %></strong></p>
+  <p class="mb-1">Total to pay on delivery: <strong>SAR <%= Number(order.total).toFixed(2) %></strong></p>
+  <p class="text-muted">Payment method: Cash on Delivery &middot; Status: <%= order.status %></p>
+  <a href="/orders/<%= order.id %>" class="btn btn-primary me-2">View order</a>
+  <a href="/" class="btn btn-outline-primary">Continue shopping</a>
+</div>
+<%- include('partials/footer') %>

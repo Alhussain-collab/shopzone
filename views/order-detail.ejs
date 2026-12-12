@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<a href="<%= adminView ? '/admin/orders' : '/orders' %>" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back</a>
+<h1 class="h3">Order #<%= order.id %> <span class="badge text-bg-secondary fs-6"><%= order.status %></span></h1>
+<p class="text-muted"><%= new Date(order.created_at).toLocaleString('en-GB') %><% if (adminView) { %> &middot; Customer: <%= order.user_name %> (<%= order.email %>)<% } %></p>
+<% if (adminView && order.fraud_flag) { %><div class="alert alert-warning"><i class="bi bi-exclamation-triangle-fill"></i> Flagged by fraud rules: <%= order.fraud_reason %></div><% } %>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="table-responsive"><table class="table">
+      <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+      <tbody>
+      <% items.forEach(function (it) { %>
+        <tr><td><% if (it.product_id) { %><a href="/product/<%= it.product_id %>" class="text-decoration-none"><%= it.product_name %></a><% } else { %><%= it.product_name %><% } %></td>
+        <td>SAR <%= Number(it.price).toFixed(2) %></td><td><%= it.quantity %></td><td>SAR <%= (Number(it.price) * it.quantity).toFixed(2) %></td></tr>
+      <% }) %>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <h2 class="h6">Shipping to</h2>
+      <p class="mb-1"><%= order.shipping_address %></p><p class="text-muted"><%= order.phone %></p>
+      <h2 class="h6">Payment</h2><p>Cash on Delivery</p>
+      <hr>
+      <div class="d-flex justify-content-between"><span>Subtotal</span><span>SAR <%= Number(order.subtotal).toFixed(2) %></span></div>
+      <% if (Number(order.discount) > 0) { %><div class="d-flex justify-content-between text-success"><span>Discount<%= order.coupon_code ? ' (' + order.coupon_code + ')' : '' %></span><span>- SAR <%= Number(order.discount).toFixed(2) %></span></div><% } %>
+      <div class="d-flex justify-content-between"><span>Shipping</span><span>SAR <%= Number(order.shipping).toFixed(2) %></span></div>
+      <div class="d-flex justify-content-between fw-bold fs-5 mt-2"><span>Total</span><span>SAR <%= Number(order.total).toFixed(2) %></span></div>
+    </div></div>
+  </div>
+</div>
+<%- include('partials/footer') %>

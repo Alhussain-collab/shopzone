@@ -1,0 +1,14 @@
+body { background: #f8f9fa; }
+.hero { background: linear-gradient(135deg, #1e3c72, #2a5298 60%, #6a11cb); }
+.product-card { transition: transform .15s ease, box-shadow .15s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important; }
+.product-card img { height: 190px; object-fit: cover; }
+.carousel-item img { height: 380px; object-fit: cover; }
+#suggestions { top: 100%; z-index: 1050; max-height: 300px; overflow-y: auto; }
+#chat-toggle { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; font-size: 1.4rem; z-index: 1060; }
+#chat-box { position: fixed; right: 20px; bottom: 90px; width: 320px; max-width: calc(100vw - 40px); z-index: 1060; }
+#chat-messages { height: 260px; overflow-y: auto; background: #f8f9fa; }
+.msg { padding: .4rem .7rem; border-radius: 12px; margin-bottom: .4rem; max-width: 85%; font-size: .9rem; }
+.msg.bot { background: #e9ecef; }
+.msg.me { background: #0d6efd; color: #fff; margin-left: auto; }
+@media (max-width: 576px) { .product-card img { height: 140px; } .carousel-item img { height: 260px; } }

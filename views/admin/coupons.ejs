@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Admin panel</h1>
+<%- include('_nav') %>
+<form action="/admin/coupons" method="post" class="row g-2 mb-4" style="max-width:640px">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="col-sm-4"><input name="code" class="form-control" placeholder="CODE" required pattern="[A-Za-z0-9]{3,30}"></div>
+  <div class="col-sm-3"><input type="number" name="discount_percent" class="form-control" placeholder="% off" min="1" max="90" required></div>
+  <div class="col-sm-3"><input type="date" name="expires_at" class="form-control" title="Expiry (optional)"></div>
+  <div class="col-sm-2"><button class="btn btn-primary w-100">Add</button></div>
+</form>
+<table class="table align-middle"><thead><tr><th>Code</th><th>Discount</th><th>Expires</th><th>Status</th><th></th></tr></thead><tbody>
+<% coupons.forEach(function (c) { %>
+  <tr><td><strong><%= c.code %></strong></td><td><%= c.discount_percent %>%</td>
+    <td><%= c.expires_at ? new Date(c.expires_at).toLocaleDateString('en-GB') : 'Never' %></td>
+    <td><span class="badge text-bg-<%= c.active ? 'success' : 'secondary' %>"><%= c.active ? 'Active' : 'Disabled' %></span></td>
+    <td class="d-flex gap-1">
+      <form action="/admin/coupons/<%= c.id %>/toggle" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm btn-outline-secondary"><%= c.active ? 'Disable' : 'Enable' %></button></form>
+      <form action="/admin/coupons/<%= c.id %>/delete" method="post" data-confirm="Delete this coupon?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+    </td></tr>
+<% }) %>
+</tbody></table>
+<%- include('../partials/footer') %>

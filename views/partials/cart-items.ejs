@@ -1,0 +1,33 @@
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr><th>Product</th><th>Price</th><th style="width:170px">Quantity</th><th>Total</th><th></th></tr></thead>
+  <tbody>
+  <% items.forEach(function (it) { %>
+    <tr>
+      <td><div class="d-flex align-items-center gap-2">
+        <img src="<%= it.image %>" width="56" height="56" class="rounded object-fit-cover" alt="" onerror="this.onerror=null;this.src='/images/placeholder.svg'">
+        <a href="/product/<%= it.product_id %>" class="text-decoration-none"><%= it.name %></a></div></td>
+      <td>SAR <%= Number(it.price).toFixed(2) %></td>
+      <td>
+        <form action="/cart/update" method="post" class="d-flex gap-1">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="item_id" value="<%= it.id %>">
+          <input type="hidden" name="back" value="<%= back %>">
+          <input type="number" name="quantity" value="<%= it.quantity %>" min="1" max="<%= it.stock %>" class="form-control form-control-sm">
+          <button class="btn btn-sm btn-outline-secondary" title="Update"><i class="bi bi-arrow-repeat"></i></button>
+        </form>
+      </td>
+      <td>SAR <%= (Number(it.price) * it.quantity).toFixed(2) %></td>
+      <td>
+        <form action="/cart/remove" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="item_id" value="<%= it.id %>">
+          <input type="hidden" name="back" value="<%= back %>">
+          <button class="btn btn-sm btn-outline-danger" title="Remove"><i class="bi bi-trash"></i></button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>

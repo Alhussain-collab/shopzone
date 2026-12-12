@@ -1,0 +1,26 @@
+</main>
+
+<footer class="bg-dark text-light py-4 mt-5">
+  <div class="container d-flex flex-wrap justify-content-between gap-2">
+    <div>&copy; <%= new Date().getFullYear() %> ShopZone. All rights reserved.</div>
+    <div class="d-flex gap-3"><a class="text-light" href="/about">About</a><a class="text-light" href="/contact">Contact</a><a class="text-light" href="/faq">FAQ</a></div>
+  </div>
+</footer>
+
+<!-- Chatbot widget (rule-based FAQ assistant) -->
+<button id="chat-toggle" class="btn btn-warning rounded-circle shadow" title="Chat with us"><i class="bi bi-chat-dots-fill"></i></button>
+<div id="chat-box" class="card shadow d-none">
+  <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+    <span>ShopZone Assistant</span><button id="chat-close" class="btn-close btn-close-white"></button>
+  </div>
+  <div id="chat-messages" class="card-body"></div>
+  <form id="chat-form" class="card-footer d-flex gap-2">
+    <input id="chat-input" class="form-control form-control-sm" placeholder="Ask about shipping, coupons..." maxlength="200" autocomplete="off">
+    <button class="btn btn-sm btn-warning">Send</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

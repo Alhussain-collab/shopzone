@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Admin panel</h1>
+<%- include('_nav') %>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% orders.forEach(function (o) { %>
+    <tr>
+      <td><a href="/admin/orders/<%= o.id %>">#<%= o.id %></a> <% if (o.fraud_flag) { %><i class="bi bi-exclamation-triangle-fill text-danger" title="<%= o.fraud_reason %>"></i><% } %></td>
+      <td><%= o.user_name %><br><small class="text-muted"><%= o.email %></small></td>
+      <td><%= new Date(o.created_at).toLocaleDateString('en-GB') %></td>
+      <td>SAR <%= Number(o.total).toFixed(2) %></td>
+      <td>
+        <form action="/admin/orders/<%= o.id %>/status" method="post" class="d-flex gap-1">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <select name="status" class="form-select form-select-sm">
+            <% statuses.forEach(function (s) { %><option value="<%= s %>" <%= o.status === s ? 'selected' : '' %>><%= s %></option><% }) %>
+          </select><button class="btn btn-sm btn-outline-primary">Save</button>
+        </form></td>
+      <td><a class="btn btn-sm btn-outline-secondary" href="/admin/orders/<%= o.id %>">View</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<%- include('../partials/footer') %>

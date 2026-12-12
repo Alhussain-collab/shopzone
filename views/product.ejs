@@ -1,0 +1,88 @@
+<%- include('partials/header') %>
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="/">Home</a></li>
+  <% if (product.category) { %><li class="breadcrumb-item"><a href="/category/<%= encodeURIComponent(product.category) %>"><%= product.category %></a></li><% } %>
+  <li class="breadcrumb-item active"><%= product.name %></li>
+</ol></nav>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div id="gallery" class="carousel slide">
+      <div class="carousel-inner rounded-3 border">
+        <% images.forEach(function (src, i) { %>
+          <div class="carousel-item <%= i === 0 ? 'active' : '' %>"><img src="<%= src %>" class="d-block w-100" alt="<%= product.name %> - image <%= i + 1 %>" onerror="this.onerror=null;this.src='/images/placeholder.svg'"></div>
+        <% }) %>
+      </div>
+      <% if (images.length > 1) { %>
+        <button class="carousel-control-prev" type="button" data-bs-target="#gallery" data-bs-slide="prev"><span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#gallery" data-bs-slide="next"><span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span></button>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <span class="badge text-bg-light border mb-2"><%= product.category || 'General' %></span>
+    <h1 class="h3"><%= product.name %></h1>
+    <div class="mb-2 text-warning">
+      <% var r = Math.round(avgRating); %><%= '★'.repeat(r) + '☆'.repeat(5 - r) %>
+      <span class="text-muted small">(<%= reviews.length %> review<%= reviews.length === 1 ? '' : 's' %><%= reviews.length ? ', ' + avgRating.toFixed(1) + '/5' : '' %>)</span>
+    </div>
+    <div class="display-6 text-primary mb-3">SAR <%= Number(product.price).toFixed(2) %></div>
+    <p><%= product.description %></p>
+    <p class="mb-3">
+      <% if (product.stock > 5) { %><span class="badge text-bg-success">In stock (<%= product.stock %> available)</span>
+      <% } else if (product.stock > 0) { %><span class="badge text-bg-warning">Only <%= product.stock %> left!</span>
+      <% } else { %><span class="badge text-bg-danger">Out of stock</span><% } %>
+    </p>
+    <form method="post" action="/cart/add" class="d-flex gap-2 align-items-center">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="product_id" value="<%= product.id %>">
+      <input type="number" name="quantity" value="1" min="1" max="<%= Math.max(product.stock, 1) %>" class="form-control" style="width:90px">
+      <button class="btn btn-primary btn-lg" <%= product.stock < 1 ? 'disabled' : '' %>><i class="bi bi-cart-plus"></i> Add to cart</button>
+    </form>
+    <% if (!locals.user) { %><div class="small text-muted mt-2"><i class="bi bi-info-circle"></i> You need to log in to add items to your cart.</div><% } %>
+  </div>
+</div>
+
+<hr class="my-5">
+<div class="row g-4">
+  <div class="col-lg-7">
+    <h2 class="h4 mb-3">Customer reviews</h2>
+    <% if (!reviews.length) { %><p class="text-muted">No reviews yet. Be the first to review this product.</p><% } %>
+    <% reviews.forEach(function (rv) { %>
+      <div class="card mb-2"><div class="card-body py-2">
+        <div class="d-flex justify-content-between flex-wrap">
+          <strong><%= rv.user_name %></strong>
+          <span class="text-warning"><%= '★'.repeat(rv.rating) + '☆'.repeat(5 - rv.rating) %></span>
+        </div>
+        <p class="mb-1"><%= rv.comment %></p>
+        <span class="badge <%= rv.sentiment === 'positive' ? 'text-bg-success' : rv.sentiment === 'negative' ? 'text-bg-danger' : 'text-bg-secondary' %>">Sentiment: <%= rv.sentiment %></span>
+        <span class="small text-muted ms-2"><%= new Date(rv.created_at).toLocaleDateString('en-GB') %></span>
+      </div></div>
+    <% }) %>
+  </div>
+  <div class="col-lg-5">
+    <h2 class="h4 mb-3"><%= myReview ? 'Update your review' : 'Write a review' %></h2>
+    <% if (locals.user) { %>
+      <form method="post" action="/product/<%= product.id %>/review">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="mb-2"><label class="form-label">Rating</label>
+          <select name="rating" class="form-select" required>
+            <% for (var i = 5; i >= 1; i--) { %><option value="<%= i %>" <%= myReview && myReview.rating === i ? 'selected' : '' %>><%= i %> - <%= ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'][i] %></option><% } %>
+          </select></div>
+        <div class="mb-2"><label class="form-label">Your review</label><textarea name="comment" class="form-control" rows="3" required minlength="3" maxlength="1000"><%= myReview ? myReview.comment : '' %></textarea></div>
+        <button class="btn btn-outline-primary">Submit review</button>
+      </form>
+    <% } else { %><p><a href="/login">Log in</a> to write a review.</p><% } %>
+  </div>
+</div>
+
+<% if (alsoBought.length) { %>
+  <hr class="my-5"><h2 class="h4 mb-3">Customers who bought this also bought</h2>
+  <div class="row row-cols-2 row-cols-md-4 g-3"><% alsoBought.forEach(function (p) { %><%- include('partials/product-card', { p: p }) %><% }) %></div>
+<% } %>
+<% if (related.length) { %>
+  <hr class="my-5"><h2 class="h4 mb-3">Related products</h2>
+  <div class="row row-cols-2 row-cols-md-4 g-3"><% related.forEach(function (p) { %><%- include('partials/product-card', { p: p }) %><% }) %></div>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<h1 class="h3 mb-3">My orders</h1>
+<% if (!orders.length) { %><div class="alert alert-info">You have not placed any orders yet. <a href="/">Start shopping</a></div>
+<% } else { %>
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Order</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% orders.forEach(function (o) { %>
+    <tr>
+      <td>#<%= o.id %></td>
+      <td><%= new Date(o.created_at).toLocaleDateString('en-GB') %></td>
+      <td>SAR <%= Number(o.total).toFixed(2) %></td>
+      <td><span class="badge text-bg-<%= o.status === 'delivered' ? 'success' : o.status === 'cancelled' ? 'danger' : o.status === 'shipped' ? 'info' : 'secondary' %>"><%= o.status %></span></td>
+      <td><a class="btn btn-sm btn-outline-primary" href="/orders/<%= o.id %>">Details</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<% } %>
+<%- include('partials/footer') %>

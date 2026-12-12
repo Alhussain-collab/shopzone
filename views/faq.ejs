@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<h1 class="h3 mb-3">Frequently asked questions</h1>
+<div class="accordion" id="faq">
+  <% [
+    ['How do I place an order?', 'Register or log in, add products to your cart, open the cart and press "Proceed to checkout".'],
+    ['Which payment methods are available?', 'Cash on Delivery. You pay the courier when the order arrives.'],
+    ['How much is shipping?', 'SAR 15, and free for orders of SAR 300 or more after discounts.'],
+    ['How do coupons work?', 'Enter your coupon code on the checkout page. The discount is applied to your subtotal.'],
+    ['Can I return a product?', 'Yes, unused items can be returned within 14 days of delivery.'],
+    ['I forgot my password. What now?', 'Contact us from the Contact page and we will help you recover your account.']
+  ].forEach(function (f, i) { %>
+    <div class="accordion-item">
+      <h2 class="accordion-header"><button class="accordion-button <%= i ? 'collapsed' : '' %>" type="button" data-bs-toggle="collapse" data-bs-target="#f<%= i %>"><%= f[0] %></button></h2>
+      <div id="f<%= i %>" class="accordion-collapse collapse <%= i ? '' : 'show' %>" data-bs-parent="#faq"><div class="accordion-body"><%= f[1] %></div></div>
+    </div>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>
