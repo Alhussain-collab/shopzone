@@ -1,0 +1,25 @@
+digraph ARCH {
+  graph [rankdir=LR, nodesep=0.35, ranksep=0.6, fontname="Helvetica", pad=0.3, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.15,0.1"];
+  edge  [fontname="Helvetica", fontsize=9, color="#495057"];
+
+  subgraph cluster_client { label="Client (Browser)"; style="rounded,dashed"; color="#868e96"; fontname="Helvetica";
+    html [label="HTML / CSS\nBootstrap 5", fillcolor="#e7f1ff"];
+    js   [label="public/js/main.js\nAJAX autocomplete\nChatbot widget", fillcolor="#e7f1ff"]; }
+
+  subgraph cluster_server { label="Node.js + Express server (server.js)"; style="rounded,dashed"; color="#868e96"; fontname="Helvetica";
+    mw     [label="Middleware\nsessions, flash, CSRF,\nbody parsing, auth", fillcolor="#fff3cd"];
+    routes [label="Routes\nauth, shop, cart, checkout,\naccount, admin", fillcolor="#d1e7dd"];
+    ai     [label="AI features\nsentiment, recommendations,\nchatbot, fraud rules", fillcolor="#f8d7da"];
+    views  [label="EJS Views\nviews/*.ejs + partials", fillcolor="#e2d9f3"]; }
+
+  db [label="MySQL\n(mysql2 pool,\nprepared statements)", shape=cylinder, fillcolor="#cff4fc"];
+
+  html -> mw [label="HTTP request"];
+  js   -> routes [label="fetch /api/*"];
+  mw -> routes;
+  routes -> ai;
+  routes -> db [label="SQL ?"];
+  routes -> views [label="render"];
+  views -> html [label="HTML response"];
+}

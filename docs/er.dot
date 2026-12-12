@@ -1,0 +1,84 @@
+digraph ER {
+  graph [rankdir=LR, splines=true, nodesep=0.5, ranksep=1.1, fontname="Helvetica", bgcolor="white", pad=0.3];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=9, color="#495057", arrowhead=crow, arrowtail=tee, dir=both];
+
+  users [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3c72"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT">name</TD></TR>
+    <TR><TD ALIGN="LEFT">email (UNIQUE)</TD></TR>
+    <TR><TD ALIGN="LEFT">password (bcrypt)</TD></TR>
+    <TR><TD ALIGN="LEFT">address, phone</TD></TR>
+    <TR><TD ALIGN="LEFT">role (user/admin)</TD></TR>
+    <TR><TD ALIGN="LEFT">created_at</TD></TR></TABLE>>];
+
+  categories [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3c72"><FONT COLOR="white"><B>categories</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT">name (UNIQUE)</TD></TR></TABLE>>];
+
+  products [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3c72"><FONT COLOR="white"><B>products</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> category_id</TD></TR>
+    <TR><TD ALIGN="LEFT">name, description</TD></TR>
+    <TR><TD ALIGN="LEFT">price, stock</TD></TR>
+    <TR><TD ALIGN="LEFT">image, created_at</TD></TR></TABLE>>];
+
+  product_images [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3c72"><FONT COLOR="white"><B>product_images</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> product_id</TD></TR>
+    <TR><TD ALIGN="LEFT">image_url</TD></TR></TABLE>>];
+
+  cart_items [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3c72"><FONT COLOR="white"><B>cart_items</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> user_id</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> product_id</TD></TR>
+    <TR><TD ALIGN="LEFT">quantity</TD></TR></TABLE>>];
+
+  orders [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3c72"><FONT COLOR="white"><B>orders</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> user_id</TD></TR>
+    <TR><TD ALIGN="LEFT">subtotal, discount, shipping, total</TD></TR>
+    <TR><TD ALIGN="LEFT">coupon_code</TD></TR>
+    <TR><TD ALIGN="LEFT">shipping_address, phone</TD></TR>
+    <TR><TD ALIGN="LEFT">payment_method, status</TD></TR>
+    <TR><TD ALIGN="LEFT">fraud_flag, fraud_reason</TD></TR></TABLE>>];
+
+  order_items [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3c72"><FONT COLOR="white"><B>order_items</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> order_id</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> product_id</TD></TR>
+    <TR><TD ALIGN="LEFT">product_name, price, quantity</TD></TR></TABLE>>];
+
+  reviews [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1e3c72"><FONT COLOR="white"><B>reviews</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> product_id</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> user_id</TD></TR>
+    <TR><TD ALIGN="LEFT">rating, comment</TD></TR>
+    <TR><TD ALIGN="LEFT">sentiment, sentiment_score</TD></TR></TABLE>>];
+
+  coupons [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#6c757d"><FONT COLOR="white"><B>coupons</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+    <TR><TD ALIGN="LEFT">code (UNIQUE)</TD></TR>
+    <TR><TD ALIGN="LEFT">discount_percent</TD></TR>
+    <TR><TD ALIGN="LEFT">active, expires_at</TD></TR></TABLE>>];
+
+  categories -> products  ;
+  products   -> product_images;
+  users      -> cart_items;
+  products   -> cart_items;
+  users      -> orders;
+  orders     -> order_items;
+  products   -> order_items;
+  users      -> reviews;
+  products   -> reviews;
+  coupons -> orders [style=dashed, arrowhead=none, arrowtail=none, label="used by code"];
+}
