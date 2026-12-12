@@ -82,5 +82,5 @@ docs/                ER diagram, architecture diagram, demo script, viva notes
 - `Access denied for user` -> check `DB_USER` / `DB_PASS` in `.env`.
 - `Unknown database 'shopzone'` -> run step 2 (`schema.sql`).
 - `Missing SESSION_SECRET` -> create `.env` from `.env.example`.
-- Product images come from picsum.photos, so they need an internet connection.
+- Sample product images are local files in `public/images/products/`. Already created the database before this change? Run `npm run fix-images` once. To use real photos, edit a product in the admin panel and upload or paste an image.
 - Login locked after 5 wrong attempts -> wait 15 minutes or restart the server.

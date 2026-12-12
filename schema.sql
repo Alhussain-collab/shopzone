@@ -129,9 +129,10 @@ INSERT INTO products (name, description, price, stock, category_id) VALUES
 ('Adjustable Dumbbell Set', 'Adjustable dumbbells from 2 to 20 kg with a quick-lock system. Perfect for home workouts.', 349.00, 15, 5),
 ('Football (Size 5)', 'Durable size 5 football with a stitched surface and excellent grip for training and matches.', 89.00, 50, 5);
 
-UPDATE products SET image = CONCAT('https://picsum.photos/seed/shopzone', id, '/600/450') WHERE id > 0;
-INSERT INTO product_images (product_id, image_url) SELECT id, CONCAT('https://picsum.photos/seed/shopzone', id, 'b/600/450') FROM products;
-INSERT INTO product_images (product_id, image_url) SELECT id, CONCAT('https://picsum.photos/seed/shopzone', id, 'c/600/450') FROM products;
+-- Product images: files in public/images/products/ named p<product id>-1.jpg, -2.jpg, -3.jpg
+UPDATE products SET image = CONCAT('/images/products/p', id, '-1.jpg') WHERE id > 0;
+INSERT INTO product_images (product_id, image_url) SELECT id, CONCAT('/images/products/p', id, '-2.jpg') FROM products;
+INSERT INTO product_images (product_id, image_url) SELECT id, CONCAT('/images/products/p', id, '-3.jpg') FROM products;
 
 INSERT INTO coupons (code, discount_percent, active, expires_at) VALUES
 ('WELCOME10', 10, 1, NULL),
